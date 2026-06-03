@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malala Reviewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Career readiness checker</p>
+        <h1>Malala Reviewer</h1>
+        <p class="intro-copy">
+          Paste your CV, portfolio summary, or project descriptions to get a realistic score,
+          improvement priorities, and clear feedback.
+        </p>
+      </div>
+      <div class="score-card" aria-live="polite">
+        <span class="score-label">Overall score</span>
+        <strong id="overallScore">--</strong>
+        <span id="scoreMessage">Submit your content to begin.</span>
+      </div>
+    </section>
+
+    <section class="review-grid">
+      <form class="input-panel" id="reviewForm">
+        <label for="role">Target role</label>
+        <input id="role" type="text" placeholder="Example: Frontend Developer, Data Analyst" />
+
+        <label for="experience">Experience level</label>
+        <select id="experience">
+          <option value="student">Student / beginner</option>
+          <option value="junior">Junior</option>
+          <option value="mid">Mid-level</option>
+          <option value="senior">Senior</option>
+        </select>
+
+        <label for="cvText">CV or portfolio text</label>
+        <textarea
+          id="cvText"
+          rows="16"
+          placeholder="Paste your summary, skills, work experience, education, projects, achievements, links, and portfolio descriptions here..."
+        ></textarea>
+
+        <label for="portfolioImage">Portfolio picture</label>
+        <div class="drop-zone" id="dropZone">
+          <input id="portfolioImage" type="file" accept="image/*" />
+          <div class="drop-copy">
+            <strong>Drop an image here or click to upload</strong>
+            <span>PNG, JPG, JPEG, GIF, or WebP</span>
+          </div>
+        </div>
+
+        <div class="image-preview hidden" id="imagePreview">
+          <img id="previewImg" alt="Uploaded portfolio preview" />
+          <div>
+            <strong id="imageName">No image selected</strong>
+            <span id="imageMeta"></span>
+            <button type="button" class="secondary small" id="removeImageBtn">Remove image</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Rate my profile</button>
+          <button type="button" class="secondary" id="clearBtn">Clear</button>
+        </div>
+      </form>
+
+      <section class="results-panel">
+        <div class="panel-header">
+          <h2>Results</h2>
+          <span id="wordCount">0 words</span>
+        </div>
+
+        <div class="meter">
+          <div id="meterFill"></div>
+        </div>
+
+        <div class="category-list" id="categoryList"></div>
+
+        <div class="feedback-block">
+          <h3>What is working</h3>
+          <ul id="strengthsList">
+            <li>Your feedback will appear after the review.</li>
+          </ul>
+        </div>
+
+        <div class="feedback-block">
+          <h3>What to improve</h3>
+          <ul id="improvementsList">
+            <li>Add your CV or portfolio text first.</li>
+          </ul>
+        </div>
+
+        <div class="feedback-block priority">
+          <h3>Top priority</h3>
+          <p id="priorityText">No priority yet.</p>
+        </div>
+
+        <div class="feedback-block">
+          <h3>Image review</h3>
+          <p id="imageFeedback">Upload a portfolio picture to include a visual check.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
